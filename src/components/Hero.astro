@@ -1,9 +1,11 @@
 ---
 import { getImage } from 'astro:assets';
 import heroImageSrc from '../assets/trapinch_family.png';
+import pokeballSrc from '../assets/pokeball.webp';
 import MinecraftButton from './MinecraftButton.astro';
 
 const heroImage = await getImage({ src: heroImageSrc, format: 'webp', quality: 80 });
+const pokeballImage = await getImage({ src: pokeballSrc, format: 'webp', quality: 90 });
 ---
 
 <div id="hero" class="hero h-screen w-screen">
@@ -26,6 +28,8 @@ const heroImage = await getImage({ src: heroImageSrc, format: 'webp', quality: 8
 					external={true}
 				/>
 			</div>
+
+			<img src={pokeballImage.src} alt="Pokeball" class="pokeball-spin mt-4 w-20 h-20" />
 		</div>
 	</div>
 </div>
@@ -46,5 +50,15 @@ const heroImage = await getImage({ src: heroImageSrc, format: 'webp', quality: 8
 			-2px -2px 0px #003A8C,
 			2px -2px 0px #003A8C,
 			-2px 2px 0px #003A8C;
+	}
+
+	.pokeball-spin {
+		animation: spin 4s linear infinite;
+		filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+	}
+
+	@keyframes spin {
+		from { transform: rotate(0deg); }
+		to   { transform: rotate(360deg); }
 	}
 </style>
