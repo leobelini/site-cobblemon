@@ -1,0 +1,71 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+	href?: string;
+	icon: string;
+	label: string;
+	external?: boolean;
+}
+
+const { href, icon, label, external = false } = Astro.props;
+const tag = href ? 'a' : 'button';
+---
+
+<a
+	href={href}
+	target={external ? '_blank' : undefined}
+	rel={external ? 'noopener noreferrer' : undefined}
+	class="mc-btn font-press-start"
+>
+	<Icon name={icon} class="mc-btn__icon" />
+	<span>{label}</span>
+</a>
+
+<style>
+	.mc-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.75rem 1.5rem;
+		font-size: 0.75rem;
+		color: #fff;
+		text-decoration: none;
+		cursor: pointer;
+		user-select: none;
+
+		/* Minecraft stone button colors */
+		background-color: #8B8B8B;
+		border-top: 4px solid #C6C6C6;
+		border-left: 4px solid #C6C6C6;
+		border-right: 4px solid #3F3F3F;
+		border-bottom: 4px solid #3F3F3F;
+
+		image-rendering: pixelated;
+		transition: filter 0.05s;
+	}
+
+	.mc-btn:hover {
+		background-color: #9999FF;
+		border-top-color: #C8C8FF;
+		border-left-color: #C8C8FF;
+		border-right-color: #3232C8;
+		border-bottom-color: #3232C8;
+		filter: brightness(1.1);
+	}
+
+	.mc-btn:active {
+		background-color: #7070CC;
+		border-top-color: #3232C8;
+		border-left-color: #3232C8;
+		border-right-color: #C8C8FF;
+		border-bottom-color: #C8C8FF;
+		transform: translateY(2px);
+	}
+
+	.mc-btn__icon {
+		width: 1.4rem;
+		height: 1.4rem;
+		flex-shrink: 0;
+	}
+</style>
