@@ -1,8 +1,8 @@
 ---
 import { getImage } from 'astro:assets';
-import heroImageSrc from '../assets/trapinch_family.png';
-import pokeballSrc from '../assets/pokeball.webp';
-import MinecraftButton from './MinecraftButton.astro';
+import heroImageSrc from '../../../assets/trapinch_family.png';
+import pokeballSrc from '../../../assets/pokeball.webp';
+import MinecraftButton from '../../ui/MinecraftButton.astro';
 
 const heroImage = await getImage({ src: heroImageSrc, format: 'webp', quality: 80 });
 const pokeballImage = await getImage({ src: pokeballSrc, format: 'webp', quality: 90 });

@@ -1,0 +1,158 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<section id="server" class="w-screen h-screen py-24 bg-[#1a1a1a] flex flex-col items-center justify-center gap-6 px-4">
+
+	<div class="flex flex-col items-center gap-3 text-center">
+		<h2 class="font-press-start text-2xl md:text-3xl text-[#FFD700] title-outline">ENTRE NO SERVIDOR</h2>
+		<p class="font-body text-white/80 text-lg max-w-xl">
+			Copie o IP abaixo e entre agora mesmo no servidor!
+		</p>
+	</div>
+
+	<div class="mc-panel flex flex-col items-center gap-4 w-full max-w-lg">
+
+		<div class="ip-box w-full flex items-center justify-between gap-3 px-4 py-3">
+			<div class="flex items-center gap-3 min-w-0">
+				<Icon name="lucide:server" class="text-[#FFD700] w-5 h-5 shrink-0" />
+				<span id="server-ip" class="font-press-start text-white text-sm truncate">
+					play.cobblemon-server.com
+				</span>
+			</div>
+			<button id="copy-btn" class="mc-btn-copy font-press-start shrink-0" aria-label="Copiar IP">
+				<Icon name="lucide:copy" class="w-4 h-4" />
+				<span id="copy-label">Copiar</span>
+			</button>
+		</div>
+
+		<div class="status-badge flex items-center gap-2">
+			<span class="status-dot"></span>
+			<span class="font-press-start text-xs text-white">Servidor Online</span>
+		</div>
+
+	</div>
+
+</section>
+
+<style>
+	.title-outline {
+		-webkit-text-stroke: 1px #a07800;
+		text-shadow:
+			3px 3px 0px #a07800,
+			-1px -1px 0px #a07800,
+			1px -1px 0px #a07800,
+			-1px 1px 0px #a07800;
+	}
+
+	.mc-panel {
+		background-color: #2d2d2d;
+		border-top: 4px solid #555;
+		border-left: 4px solid #555;
+		border-right: 4px solid #111;
+		border-bottom: 4px solid #111;
+		padding: 1.5rem;
+	}
+
+	.ip-box {
+		background-color: #1a1a1a;
+		border-top: 3px solid #111;
+		border-left: 3px solid #111;
+		border-right: 3px solid #555;
+		border-bottom: 3px solid #555;
+	}
+
+	.mc-btn-copy {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.5rem 1rem;
+		font-size: 0.65rem;
+		color: #fff;
+		cursor: pointer;
+		user-select: none;
+		background-color: #8B8B8B;
+		border-top: 3px solid #C6C6C6;
+		border-left: 3px solid #C6C6C6;
+		border-right: 3px solid #3F3F3F;
+		border-bottom: 3px solid #3F3F3F;
+		transition: filter 0.05s;
+		white-space: nowrap;
+	}
+
+	.mc-btn-copy:hover {
+		background-color: #9999FF;
+		border-top-color: #C8C8FF;
+		border-left-color: #C8C8FF;
+		border-right-color: #3232C8;
+		border-bottom-color: #3232C8;
+		filter: brightness(1.1);
+	}
+
+	.mc-btn-copy:active {
+		background-color: #7070CC;
+		border-top-color: #3232C8;
+		border-left-color: #3232C8;
+		border-right-color: #C8C8FF;
+		border-bottom-color: #C8C8FF;
+		transform: translateY(2px);
+	}
+
+	.mc-btn-copy.copied {
+		background-color: #4a7a4a;
+		border-top-color: #7ab87a;
+		border-left-color: #7ab87a;
+		border-right-color: #1e3d1e;
+		border-bottom-color: #1e3d1e;
+	}
+
+	.status-badge {
+		background-color: #1a1a1a;
+		border-top: 3px solid #111;
+		border-left: 3px solid #111;
+		border-right: 3px solid #555;
+		border-bottom: 3px solid #555;
+		padding: 0.4rem 1rem;
+	}
+
+	.status-dot {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background-color: #4caf50;
+		box-shadow: 0 0 6px #4caf50, 0 0 12px #4caf5088;
+		animation: pulse 2s ease-in-out infinite;
+		flex-shrink: 0;
+	}
+
+	@keyframes pulse {
+		0%, 100% { opacity: 1; }
+		50% { opacity: 0.5; }
+	}
+</style>
+
+<script>
+	const btn = document.getElementById('copy-btn');
+	const label = document.getElementById('copy-label');
+	const ip = document.getElementById('server-ip')?.textContent?.trim() ?? '';
+
+	btn?.addEventListener('click', async () => {
+		try {
+			await navigator.clipboard.writeText(ip);
+			btn.classList.add('copied');
+			if (label) label.textContent = 'Copiado!';
+			setTimeout(() => {
+				btn.classList.remove('copied');
+				if (label) label.textContent = 'Copiar';
+			}, 2000);
+		} catch {
+			// fallback for browsers without clipboard API
+			const el = document.createElement('textarea');
+			el.value = ip;
+			document.body.appendChild(el);
+			el.select();
+			document.execCommand('copy');
+			document.body.removeChild(el);
+		}
+	});
+</script>
