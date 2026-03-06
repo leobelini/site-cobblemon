@@ -65,6 +65,87 @@ Este é um website desenvolvido para exibir informações em tempo real sobre um
 | `yarn preview`   | Visualiza a build de produção localmente                |
 | `yarn astro`     | Executa comandos CLI do Astro                           |
 
+## 🚀 Deploy no Fly.io
+
+O projeto está configurado para deploy no Fly.io com todas as configurações necessárias incluídas.
+
+### Pré-requisitos
+
+1. **Instale o Fly CLI**
+   ```bash
+   # macOS/Linux
+   curl -L https://fly.io/install.sh | sh
+   
+   # Windows (PowerShell)
+   pwsh -Command "iwr https://fly.io/install.ps1 -useb | iex"
+   ```
+
+2. **Faça login no Fly.io**
+   ```bash
+   fly auth login
+   ```
+
+### Deploy
+
+1. **Configure o nome da aplicação (opcional)**
+   
+   Edite o arquivo `fly.toml` e altere o nome da aplicação:
+   ```toml
+   app = 'seu-app-name'
+   ```
+
+2. **Lance a aplicação**
+   ```bash
+   # Primeira vez (cria a aplicação)
+   fly launch
+   
+   # Ou, se já configurou tudo manualmente
+   fly deploy
+   ```
+
+3. **Abra a aplicação**
+   ```bash
+   fly open
+   ```
+
+### Comandos Úteis do Fly.io
+
+```bash
+# Ver logs em tempo real
+fly logs
+
+# Ver status da aplicação
+fly status
+
+# Conectar ao console da aplicação
+fly ssh console
+
+# Escalar a aplicação
+fly scale count 2
+
+# Configurar variáveis de ambiente
+fly secrets set NOME_VARIAVEL=valor
+
+# Atualizar a aplicação
+fly deploy
+```
+
+### Configurações Importantes
+
+O arquivo `fly.toml` já está configurado com:
+- ✅ **Região**: São Paulo (GRU) - altere se necessário
+- ✅ **Auto-scaling**: Desliga quando não há tráfego
+- ✅ **Health checks**: Verifica se a aplicação está funcionando
+- ✅ **HTTPS**: Forçado automaticamente
+- ✅ **Memória**: 256MB (ajuste conforme necessário)
+
+### Custos
+
+O Fly.io oferece um plano gratuito que inclui:
+- 3 máquinas compartilhadas full-time
+- 160GB de tráfego de saída
+
+Perfeito para projetos pequenos e médios!
 
 ## 🎨 Personalização
 
