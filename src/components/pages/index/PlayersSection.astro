@@ -1,122 +1,130 @@
 ---
-// Mocked online players — swap for a real API call when ready
-const players = [
-    'LeoBelini',
-	'Notch',
-	'Dinnerbone',
-	'jeb_',
-	'Dream',
-	'Technoblade',
-	'xNestorio',
-	'Grian',
-	'Mumbo',
-	'Ph1LzA',
-	'TommyInnit',
-	'Sapnap',
-	'BadBoyHalo',
-];
+import { getStatus } from "../../../api/server/getStatus";
 
-// Avatar URL from mc-heads.net (accepts usernames, returns face texture)
+const players = (await getStatus())?.players?.sample
+  ?.map((p) => p.name)
+  .slice(0, 12); 
+
 const avatarUrl = (username: string) =>
-	`https://mc-heads.net/avatar/${username}/64`;
+  `https://mc-heads.net/avatar/${username}/64`;
 ---
 
-<section id="players" class="w-screen min-h-screen py-24 bg-[#141414] flex flex-col items-center gap-10 px-4">
+<section
+  id="players"
+  class="w-screen min-h-screen py-24 bg-[#141414] flex flex-col items-center gap-10 px-4"
+>
+  <div class="flex flex-col items-center gap-3 text-center">
+    <h2
+      class="font-press-start text-2xl md:text-3xl text-[#FFD700] title-outline"
+    >
+      JOGADORES ONLINE
+    </h2>
+    <p class="font-body text-white/70 text-lg">
+      <span class="text-[#4caf50] font-bold">{players?.length || 0}</span> jogador{
+        players?.length === 1 ? "" : "es"
+      } no servidor agora mesmo
+    </p>
+  </div>
 
-	<div class="flex flex-col items-center gap-3 text-center">
-		<h2 class="font-press-start text-2xl md:text-3xl text-[#FFD700] title-outline">JOGADORES ONLINE</h2>
-		<p class="font-body text-white/70 text-lg">
-			<span class="text-[#4caf50] font-bold">{players.length}</span> jogadores no servidor agora mesmo
-		</p>
-	</div>
-
-	<div class="players-grid">
-		{players.map((name) => (
-			<div class="player-card">
-				<div class="avatar-wrap">
-					<img
-						src={avatarUrl(name)}
-						alt={`Avatar de ${name}`}
-						width="48"
-						height="48"
-						class="pixel-avatar"
-						loading="lazy"
-					/>
-					<span class="online-dot"/>
-				</div>
-				<span class="font-press-start text-white text-xs truncate text-left">{name}</span>
-			</div>
-		))}
-	</div>
-
+  <div class="players-grid">
+    {
+      players?.map((name) => (
+        <div class="player-card">
+          <div class="avatar-wrap">
+            <img
+              src={avatarUrl(name)}
+              alt={`Avatar de ${name}`}
+              width="48"
+              height="48"
+              class="pixel-avatar"
+              loading="lazy"
+            />
+            <span class="online-dot" />
+          </div>
+          <span class="font-press-start text-white text-xs truncate text-left">
+            {name}
+          </span>
+        </div>
+      ))
+    }
+  </div>
 </section>
 
 <style>
-	.title-outline {
-		-webkit-text-stroke: 1px #a07800;
-		text-shadow:
-			3px 3px 0px #a07800,
-			-1px -1px 0px #a07800,
-			1px -1px 0px #a07800,
-			-1px 1px 0px #a07800;
-	}
+  .title-outline {
+    -webkit-text-stroke: 1px #a07800;
+    text-shadow:
+      3px 3px 0px #a07800,
+      -1px -1px 0px #a07800,
+      1px -1px 0px #a07800,
+      -1px 1px 0px #a07800;
+  }
 
-	.players-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 1.25rem;
-		width: 100%;
-		max-width: 900px;
-	}
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 900px;
+  }
 
-	.player-card {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 0.75rem 1rem;
-		background-color: #2d2d2d;
-		border-top: 4px solid #555;
-		border-left: 4px solid #555;
-		border-right: 4px solid #111;
-		border-bottom: 4px solid #111;
-		transition: transform 0.1s, filter 0.1s;
-		cursor: default;
-	}
+  .player-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: #2d2d2d;
+    border-top: 4px solid #555;
+    border-left: 4px solid #555;
+    border-right: 4px solid #111;
+    border-bottom: 4px solid #111;
+    transition:
+      transform 0.1s,
+      filter 0.1s;
+    cursor: default;
+  }
 
-	.player-card:hover {
-		filter: brightness(1.2);
-		transform: translateY(-3px);
-	}
+  .player-card:hover {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+  }
 
-	.avatar-wrap {
-		position: relative;
-		width: 56px;
-		height: 56px;
-	}
+  .avatar-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+  }
 
-	.pixel-avatar {
-		width: 56px;
-		height: 56px;
-		image-rendering: pixelated;
-		display: block;
-	}
+  .pixel-avatar {
+    width: 56px;
+    height: 56px;
+    image-rendering: pixelated;
+    display: block;
+  }
 
-	.online-dot {
-		position: absolute;
-		bottom: -3px;
-		right: -3px;
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		background-color: #4caf50;
-		box-shadow: 0 0 5px #4caf50, 0 0 10px #4caf5066;
-		border: 2px solid #141414;
-		animation: pulse 2s ease-in-out infinite;
-	}
+  .online-dot {
+    position: absolute;
+    bottom: -3px;
+    right: -3px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #4caf50;
+    box-shadow:
+      0 0 5px #4caf50,
+      0 0 10px #4caf5066;
+    border: 2px solid #141414;
+    animation: pulse 2s ease-in-out infinite;
+  }
 
-	@keyframes pulse {
-		0%, 100% { opacity: 1; }
-		50% { opacity: 0.45; }
-	}
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
 </style>
