@@ -1,6 +1,6 @@
 ---
-import { Icon } from "astro-icon/components";
 import { API_CONFIG } from "../../../api/server/config";
+import ServerSectionClient from "../../react/ServerSectionClient";
 
 const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
 ---
@@ -21,40 +21,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
   </div>
 
   <div class="mc-panel flex flex-col items-center gap-4 w-full max-w-lg">
-    <div
-      class="ip-box w-full flex items-center justify-between gap-3 px-4 py-3"
-    >
-      <div class="flex items-center gap-3 min-w-0">
-        <Icon name="lucide:server" class="text-[#FFD700] w-5 h-5 shrink-0" />
-        <span
-          id="server-ip"
-          class="font-press-start text-white text-sm truncate"
-        >
-          {serverIp}
-        </span>
-      </div>
-      <button
-        id="copy-btn"
-        class="mc-btn-copy font-press-start shrink-0"
-        aria-label="Copiar IP"
-      >
-        <Icon name="lucide:copy" class="w-4 h-4" />
-        <span id="copy-label">Copiar</span>
-      </button>
-    </div>
-
-    <div class="status-badge flex items-center gap-2">
-      <span id="status-dot" class="status-dot checking"></span>
-      <span id="server-status-label" class="font-press-start text-xs text-white">
-        Consultando...
-      </span>
-    </div>
-
-    <div class="ping-badge flex items-center gap-2">
-      <Icon name="lucide:gauge" class="text-[#FFD700] w-4 h-4 shrink-0" />
-      <span class="font-press-start text-xs text-white/90">Ping:</span>
-      <span id="ping-label" class="font-press-start text-xs text-[#FFD700]">--</span>
-    </div>
+    <ServerSectionClient serverIp={serverIp} client:visible />
   </div>
 </section>
 
@@ -77,7 +44,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     padding: 1.5rem;
   }
 
-  .ip-box {
+  :global(.ip-box) {
     background-color: #1a1a1a;
     border-top: 3px solid #111;
     border-left: 3px solid #111;
@@ -85,7 +52,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     border-bottom: 3px solid #555;
   }
 
-  .mc-btn-copy {
+  :global(.mc-btn-copy) {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -103,7 +70,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     white-space: nowrap;
   }
 
-  .mc-btn-copy:hover {
+  :global(.mc-btn-copy:hover) {
     background-color: #9999ff;
     border-top-color: #c8c8ff;
     border-left-color: #c8c8ff;
@@ -112,7 +79,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     filter: brightness(1.1);
   }
 
-  .mc-btn-copy:active {
+  :global(.mc-btn-copy:active) {
     background-color: #7070cc;
     border-top-color: #3232c8;
     border-left-color: #3232c8;
@@ -121,7 +88,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     transform: translateY(2px);
   }
 
-  .mc-btn-copy.copied {
+  :global(.mc-btn-copy.copied) {
     background-color: #4a7a4a;
     border-top-color: #7ab87a;
     border-left-color: #7ab87a;
@@ -129,7 +96,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     border-bottom-color: #1e3d1e;
   }
 
-  .status-badge {
+  :global(.status-badge) {
     background-color: #1a1a1a;
     border-top: 3px solid #111;
     border-left: 3px solid #111;
@@ -138,7 +105,7 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     padding: 0.4rem 1rem;
   }
 
-  .ping-badge {
+  :global(.ping-badge) {
     background-color: #1a1a1a;
     border-top: 3px solid #111;
     border-left: 3px solid #111;
@@ -147,30 +114,30 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     padding: 0.4rem 1rem;
   }
 
-  .status-dot {
+  :global(.status-dot) {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    animation: pulse 2s ease-in-out infinite;
+    animation: server-pulse 2s ease-in-out infinite;
     flex-shrink: 0;
   }
 
-  .status-dot.online {
+  :global(.status-dot.online) {
     background-color: #4caf50;
     box-shadow: 0 0 6px #4caf50, 0 0 12px #4caf5088;
   }
 
-  .status-dot.offline {
+  :global(.status-dot.offline) {
     background-color: #f44336;
     box-shadow: 0 0 6px #f44336, 0 0 12px #f4433688;
   }
 
-  .status-dot.checking {
+  :global(.status-dot.checking) {
     background-color: #ffd700;
     box-shadow: 0 0 6px #ffd700, 0 0 12px #ffd70088;
   }
 
-  @keyframes pulse {
+  @keyframes server-pulse {
     0%,
     100% {
       opacity: 1;
@@ -180,69 +147,3 @@ const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
     }
   }
 </style>
-
-<script>
-  const btn = document.getElementById("copy-btn");
-  const label = document.getElementById("copy-label");
-  const ip = document.getElementById("server-ip")?.textContent?.trim() ?? "";
-  const statusLabel = document.getElementById("server-status-label");
-  const statusDot = document.getElementById("status-dot");
-  const pingLabel = document.getElementById("ping-label");
-
-  const setStatus = (isOnline: boolean) => {
-    if (!statusDot || !statusLabel) return;
-
-    statusDot.classList.remove("checking", "online", "offline");
-    statusDot.classList.add(isOnline ? "online" : "offline");
-    statusLabel.textContent = isOnline ? "Servidor Online" : "Servidor Offline";
-  };
-
-  const setPing = (pingMs: number | null) => {
-    if (!pingLabel) return;
-    pingLabel.textContent = typeof pingMs === "number" ? `${pingMs} ms` : "--";
-  };
-
-  const fetchServerStatus = async () => {
-    try {
-      const response = await fetch("/api/server-status", {
-        method: "GET",
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        setStatus(false);
-        setPing(null);
-        return;
-      }
-
-      const data = await response.json();
-      setStatus(Boolean(data?.online));
-      setPing(typeof data?.pingMs === "number" ? data.pingMs : null);
-    } catch {
-      setStatus(false);
-      setPing(null);
-    }
-  };
-
-  fetchServerStatus();
-
-  btn?.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(ip);
-      btn.classList.add("copied");
-      if (label) label.textContent = "Copiado!";
-      setTimeout(() => {
-        btn.classList.remove("copied");
-        if (label) label.textContent = "Copiar";
-      }, 2000);
-    } catch {
-      // fallback for browsers without clipboard API
-      const el = document.createElement("textarea");
-      el.value = ip;
-      document.body.appendChild(el);
-      el.select();
-      document.execCommand("copy");
-      document.body.removeChild(el);
-    }
-  });
-</script>

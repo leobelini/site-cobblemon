@@ -1,4 +1,5 @@
 ---
+import PlayersSectionClient from "../../react/PlayersSectionClient";
 ---
 
 <section
@@ -11,17 +12,9 @@
     >
       JOGADORES ONLINE
     </h2>
-    <p class="font-body text-white/70 text-lg">
-      <span id="players-count" class="text-[#4caf50] font-bold">0</span>
-      <span id="players-count-label"> jogadores no servidor agora mesmo</span>
-    </p>
   </div>
 
-  <div id="players-grid" class="players-grid">
-    <div class="player-card player-card-placeholder">
-      <span class="font-press-start text-white text-xs">Consultando jogadores...</span>
-    </div>
-  </div>
+  <PlayersSectionClient client:visible />
 </section>
 
 <style>
@@ -34,7 +27,7 @@
       -1px 1px 0px #a07800;
   }
 
-  .players-grid {
+  :global(.players-grid) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 1.25rem;
@@ -42,7 +35,7 @@
     max-width: 900px;
   }
 
-  .player-card {
+  :global(.player-card) {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -59,30 +52,30 @@
     cursor: default;
   }
 
-  .player-card-placeholder {
+  :global(.player-card-placeholder) {
     justify-content: center;
     min-height: 84px;
   }
 
-  .player-card:hover {
+  :global(.player-card:hover) {
     filter: brightness(1.2);
     transform: translateY(-3px);
   }
 
-  .avatar-wrap {
+  :global(.avatar-wrap) {
     position: relative;
     width: 56px;
     height: 56px;
   }
 
-  .pixel-avatar {
+  :global(.pixel-avatar) {
     width: 56px;
     height: 56px;
     image-rendering: pixelated;
     display: block;
   }
 
-  .online-dot {
+  :global(.online-dot) {
     position: absolute;
     bottom: -3px;
     right: -3px;
@@ -94,10 +87,10 @@
       0 0 5px #4caf50,
       0 0 10px #4caf5066;
     border: 2px solid #141414;
-    animation: pulse 2s ease-in-out infinite;
+    animation: players-pulse 2s ease-in-out infinite;
   }
 
-  @keyframes pulse {
+  @keyframes players-pulse {
     0%,
     100% {
       opacity: 1;
@@ -107,108 +100,3 @@
     }
   }
 </style>
-
-<script>
-  const playersCount = document.getElementById("players-count");
-  const playersCountLabel = document.getElementById("players-count-label");
-  const playersGrid = document.getElementById("players-grid");
-
-  const avatarUrl = (username: string) =>
-    `https://mc-heads.net/avatar/${encodeURIComponent(username)}/64`;
-
-  const updateCounter = (count: number) => {
-    if (playersCount) playersCount.textContent = String(count);
-
-    if (playersCountLabel) {
-      playersCountLabel.textContent =
-        count === 1 ? " jogador no servidor agora mesmo" : " jogadores no servidor agora mesmo";
-    }
-  };
-
-  const createPlayerCard = (name: string) => {
-    const card = document.createElement("div");
-    card.className = "player-card";
-
-    const avatarWrap = document.createElement("div");
-    avatarWrap.className = "avatar-wrap";
-
-    const image = document.createElement("img");
-    image.src = avatarUrl(name);
-    image.alt = `Avatar de ${name}`;
-    image.width = 48;
-    image.height = 48;
-    image.className = "pixel-avatar";
-    image.loading = "lazy";
-
-    const onlineDot = document.createElement("span");
-    onlineDot.className = "online-dot";
-
-    avatarWrap.appendChild(image);
-    avatarWrap.appendChild(onlineDot);
-
-    const nameLabel = document.createElement("span");
-    nameLabel.className = "font-press-start text-white text-xs truncate text-left";
-    nameLabel.textContent = name;
-
-    card.appendChild(avatarWrap);
-    card.appendChild(nameLabel);
-
-    return card;
-  };
-
-  const showEmptyState = (message: string) => {
-    if (!playersGrid) return;
-
-    playersGrid.innerHTML = "";
-
-    const card = document.createElement("div");
-    card.className = "player-card player-card-placeholder";
-
-    const text = document.createElement("span");
-    text.className = "font-press-start text-white text-xs";
-    text.textContent = message;
-
-    card.appendChild(text);
-    playersGrid.appendChild(card);
-  };
-
-  const fetchPlayers = async () => {
-    try {
-      const response = await fetch("/api/server-status", {
-        method: "GET",
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        updateCounter(0);
-        showEmptyState("Servidor offline no momento");
-        return;
-      }
-
-      const data = await response.json();
-      const players = Array.isArray(data?.players)
-        ? data.players.filter((name: unknown): name is string => typeof name === "string")
-        : [];
-      const count =
-        typeof data?.playersOnline === "number" ? data.playersOnline : players.length;
-
-      updateCounter(count);
-
-      if (!playersGrid) return;
-      if (!players.length) {
-        showEmptyState("Nenhum jogador online agora");
-        return;
-      }
-
-      playersGrid.innerHTML = "";
-      players.forEach((name: string) => {
-        playersGrid.appendChild(createPlayerCard(name));
-      });
-    } catch {
-      updateCounter(0);
-      showEmptyState("Nao foi possivel consultar jogadores");
-    }
-  };
-
-  fetchPlayers();
-</script>

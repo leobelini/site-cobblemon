@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import node from '@astrojs/node';
+import react from '@astrojs/react';
 
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
@@ -9,7 +10,7 @@ import icon from 'astro-icon';
 export default defineConfig({
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [icon()],
+  integrations: [react(), icon()],
   vite: {
     plugins: [tailwindcss()]
   }
