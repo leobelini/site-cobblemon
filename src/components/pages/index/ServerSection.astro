@@ -1,16 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
-import { getStatus } from "../../../api/server/getStatus";
 import { API_CONFIG } from "../../../api/server/config";
 
 const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
-
-const serverStatus = await getStatus();
-
-const isOnline = !!serverStatus;
-const ping = serverStatus?.roundTripLatency ?? null;
-const pingMs = typeof ping === "number" ? Math.round(ping) : null;
-const pingLabel = pingMs !== null ? `${pingMs} ms` : "--";
 ---
 
 <section
@@ -52,22 +44,16 @@ const pingLabel = pingMs !== null ? `${pingMs} ms` : "--";
     </div>
 
     <div class="status-badge flex items-center gap-2">
-      <span
-        class="status-dot"
-        style={`
-          background-color: ${isOnline ? "#4caf50" : "#f44336"};
-          box-shadow: 0 0 6px ${isOnline ? "#4caf50" : "#f44336"}, 0 0 12px ${isOnline ? "#4caf5088" : "#f4433688"};
-        `}
-      ></span>
-      <span class="font-press-start text-xs text-white">
-        {isOnline ? "Servidor Online" : "Servidor Offline"}
+      <span id="status-dot" class="status-dot checking"></span>
+      <span id="server-status-label" class="font-press-start text-xs text-white">
+        Consultando...
       </span>
     </div>
 
     <div class="ping-badge flex items-center gap-2">
       <Icon name="lucide:gauge" class="text-[#FFD700] w-4 h-4 shrink-0" />
       <span class="font-press-start text-xs text-white/90">Ping:</span>
-      <span class="font-press-start text-xs text-[#FFD700]">{pingLabel}</span>
+      <span id="ping-label" class="font-press-start text-xs text-[#FFD700]">--</span>
     </div>
   </div>
 </section>
@@ -169,6 +155,21 @@ const pingLabel = pingMs !== null ? `${pingMs} ms` : "--";
     flex-shrink: 0;
   }
 
+  .status-dot.online {
+    background-color: #4caf50;
+    box-shadow: 0 0 6px #4caf50, 0 0 12px #4caf5088;
+  }
+
+  .status-dot.offline {
+    background-color: #f44336;
+    box-shadow: 0 0 6px #f44336, 0 0 12px #f4433688;
+  }
+
+  .status-dot.checking {
+    background-color: #ffd700;
+    box-shadow: 0 0 6px #ffd700, 0 0 12px #ffd70088;
+  }
+
   @keyframes pulse {
     0%,
     100% {
@@ -184,6 +185,46 @@ const pingLabel = pingMs !== null ? `${pingMs} ms` : "--";
   const btn = document.getElementById("copy-btn");
   const label = document.getElementById("copy-label");
   const ip = document.getElementById("server-ip")?.textContent?.trim() ?? "";
+  const statusLabel = document.getElementById("server-status-label");
+  const statusDot = document.getElementById("status-dot");
+  const pingLabel = document.getElementById("ping-label");
+
+  const setStatus = (isOnline: boolean) => {
+    if (!statusDot || !statusLabel) return;
+
+    statusDot.classList.remove("checking", "online", "offline");
+    statusDot.classList.add(isOnline ? "online" : "offline");
+    statusLabel.textContent = isOnline ? "Servidor Online" : "Servidor Offline";
+  };
+
+  const setPing = (pingMs: number | null) => {
+    if (!pingLabel) return;
+    pingLabel.textContent = typeof pingMs === "number" ? `${pingMs} ms` : "--";
+  };
+
+  const fetchServerStatus = async () => {
+    try {
+      const response = await fetch("/api/server-status", {
+        method: "GET",
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        setStatus(false);
+        setPing(null);
+        return;
+      }
+
+      const data = await response.json();
+      setStatus(Boolean(data?.online));
+      setPing(typeof data?.pingMs === "number" ? data.pingMs : null);
+    } catch {
+      setStatus(false);
+      setPing(null);
+    }
+  };
+
+  fetchServerStatus();
 
   btn?.addEventListener("click", async () => {
     try {

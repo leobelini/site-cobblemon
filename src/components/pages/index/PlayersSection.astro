@@ -1,12 +1,4 @@
 ---
-import { getStatus } from "../../../api/server/getStatus";
-
-const players = (await getStatus())?.players?.sample
-  ?.map((p) => p.name)
-  .slice(0, 12); 
-
-const avatarUrl = (username: string) =>
-  `https://mc-heads.net/avatar/${username}/64`;
 ---
 
 <section
@@ -20,33 +12,15 @@ const avatarUrl = (username: string) =>
       JOGADORES ONLINE
     </h2>
     <p class="font-body text-white/70 text-lg">
-      <span class="text-[#4caf50] font-bold">{players?.length || 0}</span> jogador{
-        players?.length === 1 ? "" : "es"
-      } no servidor agora mesmo
+      <span id="players-count" class="text-[#4caf50] font-bold">0</span>
+      <span id="players-count-label"> jogadores no servidor agora mesmo</span>
     </p>
   </div>
 
-  <div class="players-grid">
-    {
-      players?.map((name) => (
-        <div class="player-card">
-          <div class="avatar-wrap">
-            <img
-              src={avatarUrl(name)}
-              alt={`Avatar de ${name}`}
-              width="48"
-              height="48"
-              class="pixel-avatar"
-              loading="lazy"
-            />
-            <span class="online-dot" />
-          </div>
-          <span class="font-press-start text-white text-xs truncate text-left">
-            {name}
-          </span>
-        </div>
-      ))
-    }
+  <div id="players-grid" class="players-grid">
+    <div class="player-card player-card-placeholder">
+      <span class="font-press-start text-white text-xs">Consultando jogadores...</span>
+    </div>
   </div>
 </section>
 
@@ -83,6 +57,11 @@ const avatarUrl = (username: string) =>
       transform 0.1s,
       filter 0.1s;
     cursor: default;
+  }
+
+  .player-card-placeholder {
+    justify-content: center;
+    min-height: 84px;
   }
 
   .player-card:hover {
@@ -128,3 +107,108 @@ const avatarUrl = (username: string) =>
     }
   }
 </style>
+
+<script>
+  const playersCount = document.getElementById("players-count");
+  const playersCountLabel = document.getElementById("players-count-label");
+  const playersGrid = document.getElementById("players-grid");
+
+  const avatarUrl = (username: string) =>
+    `https://mc-heads.net/avatar/${encodeURIComponent(username)}/64`;
+
+  const updateCounter = (count: number) => {
+    if (playersCount) playersCount.textContent = String(count);
+
+    if (playersCountLabel) {
+      playersCountLabel.textContent =
+        count === 1 ? " jogador no servidor agora mesmo" : " jogadores no servidor agora mesmo";
+    }
+  };
+
+  const createPlayerCard = (name: string) => {
+    const card = document.createElement("div");
+    card.className = "player-card";
+
+    const avatarWrap = document.createElement("div");
+    avatarWrap.className = "avatar-wrap";
+
+    const image = document.createElement("img");
+    image.src = avatarUrl(name);
+    image.alt = `Avatar de ${name}`;
+    image.width = 48;
+    image.height = 48;
+    image.className = "pixel-avatar";
+    image.loading = "lazy";
+
+    const onlineDot = document.createElement("span");
+    onlineDot.className = "online-dot";
+
+    avatarWrap.appendChild(image);
+    avatarWrap.appendChild(onlineDot);
+
+    const nameLabel = document.createElement("span");
+    nameLabel.className = "font-press-start text-white text-xs truncate text-left";
+    nameLabel.textContent = name;
+
+    card.appendChild(avatarWrap);
+    card.appendChild(nameLabel);
+
+    return card;
+  };
+
+  const showEmptyState = (message: string) => {
+    if (!playersGrid) return;
+
+    playersGrid.innerHTML = "";
+
+    const card = document.createElement("div");
+    card.className = "player-card player-card-placeholder";
+
+    const text = document.createElement("span");
+    text.className = "font-press-start text-white text-xs";
+    text.textContent = message;
+
+    card.appendChild(text);
+    playersGrid.appendChild(card);
+  };
+
+  const fetchPlayers = async () => {
+    try {
+      const response = await fetch("/api/server-status", {
+        method: "GET",
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        updateCounter(0);
+        showEmptyState("Servidor offline no momento");
+        return;
+      }
+
+      const data = await response.json();
+      const players = Array.isArray(data?.players)
+        ? data.players.filter((name: unknown): name is string => typeof name === "string")
+        : [];
+      const count =
+        typeof data?.playersOnline === "number" ? data.playersOnline : players.length;
+
+      updateCounter(count);
+
+      if (!playersGrid) return;
+      if (!players.length) {
+        showEmptyState("Nenhum jogador online agora");
+        return;
+      }
+
+      playersGrid.innerHTML = "";
+      players.forEach((name: string) => {
+        playersGrid.appendChild(createPlayerCard(name));
+      });
+    } catch {
+      updateCounter(0);
+      showEmptyState("Nao foi possivel consultar jogadores");
+    }
+  };
+
+  fetchPlayers();
+</script>
