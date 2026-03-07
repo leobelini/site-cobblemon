@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 type ServerStatusResponse = {
   online?: boolean;
-  pingMs?: number | null;
+  latency?: number | null;
 };
 
 type Props = {
@@ -11,30 +11,26 @@ type Props = {
 
 export default function ServerSectionClient({ serverIp }: Props) {
   const [isOnline, setIsOnline] = useState<boolean | null>(null);
-  const [pingMs, setPingMs] = useState<number | null>(null);
   const [copyLabel, setCopyLabel] = useState("Copiar");
   const [isCopied, setIsCopied] = useState(false);
 
   useEffect(() => {
     const fetchServerStatus = async () => {
       try {
-        const response = await fetch("/api/server-status", {
+        const response = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(serverIp)}`, {
           method: "GET",
           cache: "no-store",
         });
 
         if (!response.ok) {
           setIsOnline(false);
-          setPingMs(null);
           return;
         }
 
         const data: ServerStatusResponse = await response.json();
         setIsOnline(Boolean(data?.online));
-        setPingMs(typeof data?.pingMs === "number" ? data.pingMs : null);
       } catch {
         setIsOnline(false);
-        setPingMs(null);
       }
     };
 
@@ -81,13 +77,6 @@ export default function ServerSectionClient({ serverIp }: Props) {
       <div className="status-badge flex items-center gap-2">
         <span className={statusClass}></span>
         <span className="font-press-start text-xs text-white">{statusLabel}</span>
-      </div>
-
-      <div className="ping-badge flex items-center gap-2">
-        <span className="font-press-start text-xs text-white/90">Ping:</span>
-        <span className="font-press-start text-xs text-[#FFD700]">
-          {typeof pingMs === "number" ? `${pingMs} ms` : "--"}
-        </span>
       </div>
     </>
   );

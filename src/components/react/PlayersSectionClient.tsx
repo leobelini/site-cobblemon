@@ -1,14 +1,28 @@
 import { useEffect, useState } from "react";
 
 type ServerPlayersResponse = {
-  players?: string[];
-  playersOnline?: number;
+  players?: {
+    online?: number;
+    list?: Array<string | { name_clean?: string; name_raw?: string }>;
+  };
+};
+
+type Props = {
+  serverIp: string;
 };
 
 const avatarUrl = (username: string) =>
   `https://mc-heads.net/avatar/${encodeURIComponent(username)}/64`;
 
-export default function PlayersSectionClient() {
+const getPlayerName = (player: string | { name_clean?: string; name_raw?: string }) => {
+  if (typeof player === "string") {
+    return player;
+  }
+
+  return player.name_clean || player.name_raw || "";
+};
+
+export default function PlayersSectionClient({ serverIp }: Props) {
   const [players, setPlayers] = useState<string[]>([]);
   const [playersOnline, setPlayersOnline] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -17,7 +31,7 @@ export default function PlayersSectionClient() {
   useEffect(() => {
     const fetchPlayers = async () => {
       try {
-        const response = await fetch("/api/server-status", {
+        const response = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(serverIp)}`, {
           method: "GET",
           cache: "no-store",
         });
@@ -31,11 +45,12 @@ export default function PlayersSectionClient() {
         }
 
         const data: ServerPlayersResponse = await response.json();
-        const nextPlayers = Array.isArray(data?.players)
-          ? data.players.filter((name): name is string => typeof name === "string")
-          : [];
-        const count =
-          typeof data?.playersOnline === "number" ? data.playersOnline : nextPlayers.length;
+        const list = Array.isArray(data?.players?.list) ? data.players.list : [];
+        const nextPlayers = list
+          .map(getPlayerName)
+          .filter((name): name is string => typeof name === "string" && name.length > 0)
+          .slice(0, 12);
+        const count = typeof data?.players?.online === "number" ? data.players.online : nextPlayers.length;
 
         setPlayers(nextPlayers);
         setPlayersOnline(count);
@@ -50,7 +65,7 @@ export default function PlayersSectionClient() {
     };
 
     fetchPlayers();
-  }, []);
+  }, [serverIp]);
 
   const countLabel =
     playersOnline === 1 ? " jogador no servidor agora mesmo" : " jogadores no servidor agora mesmo";

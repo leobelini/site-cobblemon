@@ -29,7 +29,6 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
-ENV HOST=0.0.0.0
 ENV PORT=3000
 
 # Copia os arquivos necessários
@@ -40,5 +39,5 @@ COPY --from=builder /app/package.json ./package.json
 # Expõe a porta
 EXPOSE 3000
 
-# Comando para iniciar o servidor
-CMD ["node", "./dist/server/entry.mjs"]
+# Comando para iniciar o servidor de arquivos estaticos
+CMD ["node_modules/.bin/astro", "preview", "--host", "0.0.0.0", "--port", "3000"]

@@ -17,7 +17,7 @@ Este é um website desenvolvido para exibir informações em tempo real sobre um
 - **[Astro](https://astro.build)** - Framework web moderno e performático
 - **[React](https://react.dev)** - Componentes interativos do lado do cliente
 - **[TailwindCSS](https://tailwindcss.com)** - Estilização utilitária e responsiva
-- **[minecraft-server-util](https://www.npmjs.com/package/minecraft-server-util)** - Consulta de status do servidor Minecraft
+- **[mcstatus.io](https://mcstatus.io/)** - API pública para consulta de status do servidor Minecraft
 - **[TypeScript](https://www.typescriptlang.org)** - Tipagem estática para maior segurança
 - **[Astro Icon](https://www.astroicon.dev)** - Sistema de ícones otimizado
 
@@ -37,13 +37,11 @@ Este é um website desenvolvido para exibir informações em tempo real sobre um
    ```
 
 3. **Configure o servidor**
-   
-   Edite o arquivo `src/api/server/config.ts` com as informações do seu servidor:
-   ```typescript
-   export const API_CONFIG = {
-     SERVER_IP: 'seu-servidor.com',
-     SERVER_PORT: 25565,
-   };
+
+   Crie um arquivo `.env` a partir do `.env.example` e ajuste as variáveis:
+   ```bash
+   PUBLIC_SERVER_IP=seu-servidor.com
+   PUBLIC_SERVER_PORT=25565
    ```
 
 4. **Inicie o servidor de desenvolvimento**
@@ -151,12 +149,10 @@ Perfeito para projetos pequenos e médios!
 
 ### Alterando o servidor monitorado
 
-Edite `src/api/server/config.ts`:
-```typescript
-export const API_CONFIG = {
-  SERVER_IP: 'seu-servidor.com',
-  SERVER_PORT: 25565,
-};
+Edite o arquivo `.env`:
+```bash
+PUBLIC_SERVER_IP=seu-servidor.com
+PUBLIC_SERVER_PORT=25565
 ```
 
 ### Modificando estilos

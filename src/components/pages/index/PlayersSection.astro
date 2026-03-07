@@ -1,5 +1,8 @@
 ---
+import { SERVER_ADDRESS } from "../../../api/server/config";
 import PlayersSectionClient from "../../react/PlayersSectionClient";
+
+const serverIp = SERVER_ADDRESS;
 ---
 
 <section
@@ -14,7 +17,7 @@ import PlayersSectionClient from "../../react/PlayersSectionClient";
     </h2>
   </div>
 
-  <PlayersSectionClient client:visible />
+  <PlayersSectionClient serverIp={serverIp} client:visible />
 </section>
 
 <style>

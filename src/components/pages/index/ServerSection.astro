@@ -1,8 +1,8 @@
 ---
-import { API_CONFIG } from "../../../api/server/config";
+import { SERVER_ADDRESS } from "../../../api/server/config";
 import ServerSectionClient from "../../react/ServerSectionClient";
 
-const serverIp = [API_CONFIG.SERVER_IP, API_CONFIG.SERVER_PORT].join(":");
+const serverIp = SERVER_ADDRESS;
 ---
 
 <section

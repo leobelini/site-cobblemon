@@ -32,14 +32,14 @@ fly auth login
 Edite o arquivo `fly.toml` e ajuste as variáveis:
 ```toml
 [env]
-  SERVER_IP = 'seu-servidor.com'
-  SERVER_PORT = '25565'
+  PUBLIC_SERVER_IP = 'seu-servidor.com'
+  PUBLIC_SERVER_PORT = '25565'
 ```
 
 Ou defina como secrets (mais seguro):
 ```bash
-fly secrets set SERVER_IP=seu-servidor.com
-fly secrets set SERVER_PORT=25565
+fly secrets set PUBLIC_SERVER_IP=seu-servidor.com
+fly secrets set PUBLIC_SERVER_PORT=25565
 ```
 
 ### 3. Customize o nome da aplicação (opcional)
