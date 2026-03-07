@@ -6,6 +6,15 @@
 }
 
 @layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background-color: #0f0f0f;
+  }
+
   body {
     @apply font-body;
   }

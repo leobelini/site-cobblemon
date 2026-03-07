@@ -62,10 +62,10 @@ export default function ServerSectionClient({ serverIp }: Props) {
 
   return (
     <>
-      <div className="ip-box w-full flex items-center justify-between gap-3 px-4 py-3">
-        <span className="font-press-start text-white text-sm truncate">{serverIp}</span>
+      <div className="ip-box w-full flex flex-col items-stretch justify-between gap-2 px-3 py-3 sm:flex-row sm:items-center sm:gap-3 sm:px-4">
+        <span className="font-press-start text-white text-xs sm:text-sm truncate text-center sm:text-left">{serverIp}</span>
         <button
-          className={`mc-btn-copy font-press-start shrink-0 ${isCopied ? "copied" : ""}`}
+          className={`mc-btn-copy font-press-start shrink-0 w-full justify-center sm:w-auto ${isCopied ? "copied" : ""}`}
           aria-label="Copiar IP"
           onClick={onCopyClick}
           type="button"
@@ -76,7 +76,7 @@ export default function ServerSectionClient({ serverIp }: Props) {
 
       <div className="status-badge flex items-center gap-2">
         <span className={statusClass}></span>
-        <span className="font-press-start text-xs text-white">{statusLabel}</span>
+        <span className="font-press-start text-[0.65rem] sm:text-xs text-white">{statusLabel}</span>
       </div>
     </>
   );

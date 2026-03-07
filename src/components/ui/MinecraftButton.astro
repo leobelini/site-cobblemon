@@ -26,9 +26,13 @@ const tag = href ? 'a' : 'button';
 	.mc-btn {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.6rem;
 		padding: 0.75rem 1.5rem;
 		font-size: 0.75rem;
+		line-height: 1.2;
+		width: 100%;
+		max-width: 22rem;
 		color: #fff;
 		text-decoration: none;
 		cursor: pointer;
@@ -43,6 +47,13 @@ const tag = href ? 'a' : 'button';
 
 		image-rendering: pixelated;
 		transition: filter 0.05s;
+	}
+
+	@media (min-width: 640px) {
+		.mc-btn {
+			width: auto;
+			max-width: none;
+		}
 	}
 
 	.mc-btn:hover {

@@ -8,18 +8,18 @@ const heroImage = await getImage({ src: heroImageSrc, format: 'webp', quality: 8
 const pokeballImage = await getImage({ src: pokeballSrc, format: 'webp', quality: 90 });
 ---
 
-<div id="hero" class="hero h-screen w-screen">
-	<div class="h-full w-full bg-black/50 backdrop-blur-sm">
+<div id="hero" class="hero min-h-[100svh] w-full">
+	<div class="h-full min-h-[100svh] w-full bg-black/50 backdrop-blur-sm">
 
-		<div class="flex flex-col items-center justify-center h-full gap-4">
+		<div class="flex h-full min-h-[100svh] flex-col items-center justify-center gap-4 px-4 py-14 sm:gap-5 sm:px-6">
 
-			<h1 class="font-press-start text-6xl text-white font-stretch-extra-expanded text-shadow-lg">Minecraft</h1>
-			<h2 class="font-press-start pokemon-title text-5xl">LSB - COBBLEMON</h2>
-			<p class="font-body text-2xl max-w-2xl text-center text-white/90">
+			<h1 class="font-press-start text-3xl leading-tight text-center text-white sm:text-5xl lg:text-6xl">Minecraft</h1>
+			<h2 class="font-press-start pokemon-title text-center text-2xl leading-tight sm:text-4xl lg:text-5xl">LSB - COBBLEMON</h2>
+			<p class="font-body max-w-2xl text-center text-base text-white/90 sm:text-xl lg:text-2xl">
 				Capture, treine e batalhe com seus Cobblemon em um servidor dedicado. Uma experiência Pokémon dentro do Minecraft!
 			</p>
 
-			<div class="flex flex-wrap gap-4 mt-4 justify-center">
+			<div class="mt-4 flex w-full max-w-2xl flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
 				<MinecraftButton icon="lucide:server" label="Conectar ao Servidor" href='#server' />
 				<MinecraftButton
 					href="https://modrinth.com/modpack/cobblemon-fabric"
@@ -29,7 +29,7 @@ const pokeballImage = await getImage({ src: pokeballSrc, format: 'webp', quality
 				/>
 			</div>
 
-			<img src={pokeballImage.src} alt="Pokeball" class="pokeball-spin mt-4 w-20 h-20" />
+			<img src={pokeballImage.src} alt="Pokeball" class="pokeball-spin mt-4 h-16 w-16 sm:h-20 sm:w-20" />
 		</div>
 	</div>
 </div>
@@ -44,12 +44,23 @@ const pokeballImage = await getImage({ src: pokeballSrc, format: 'webp', quality
 
 	.pokemon-title {
 		color: #FFD700;
-		-webkit-text-stroke: 2px #003A8C;
+		-webkit-text-stroke: 1px #003A8C;
 		text-shadow:
-			8px 8px 0px #003A8C,
+			4px 4px 0px #003A8C,
 			-2px -2px 0px #003A8C,
 			2px -2px 0px #003A8C,
 			-2px 2px 0px #003A8C;
+	}
+
+	@media (min-width: 640px) {
+		.pokemon-title {
+			-webkit-text-stroke: 2px #003A8C;
+			text-shadow:
+				8px 8px 0px #003A8C,
+				-2px -2px 0px #003A8C,
+				2px -2px 0px #003A8C,
+				-2px 2px 0px #003A8C;
+		}
 	}
 
 	.pokeball-spin {

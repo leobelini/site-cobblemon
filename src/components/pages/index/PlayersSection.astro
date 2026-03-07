@@ -7,11 +7,11 @@ const serverIp = SERVER_ADDRESS;
 
 <section
   id="players"
-  class="w-screen min-h-screen py-24 bg-[#141414] flex flex-col items-center gap-10 px-4"
+  class="w-full min-h-[100svh] py-16 sm:py-24 bg-[#141414] flex flex-col items-center gap-8 sm:gap-10 px-4"
 >
   <div class="flex flex-col items-center gap-3 text-center">
     <h2
-      class="font-press-start text-2xl md:text-3xl text-[#FFD700] title-outline"
+      class="font-press-start text-xl sm:text-2xl md:text-3xl text-[#FFD700] title-outline"
     >
       JOGADORES ONLINE
     </h2>
@@ -53,6 +53,17 @@ const serverIp = SERVER_ADDRESS;
       transform 0.1s,
       filter 0.1s;
     cursor: default;
+  }
+
+  @media (max-width: 639px) {
+    :global(.players-grid) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 460px;
+    }
+
+    :global(.player-card) {
+      padding: 0.75rem;
+    }
   }
 
   :global(.player-card-placeholder) {

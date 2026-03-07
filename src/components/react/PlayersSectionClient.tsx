@@ -76,7 +76,7 @@ export default function PlayersSectionClient({ serverIp }: Props) {
 
   return (
     <>
-      <p className="font-body text-white/70 text-lg">
+      <p className="font-body text-white/70 text-base sm:text-lg text-center px-2">
         <span className="text-[#4caf50] font-bold">{playersOnline}</span>
         <span>{countLabel}</span>
       </p>
@@ -96,12 +96,12 @@ export default function PlayersSectionClient({ serverIp }: Props) {
                 />
                 <span className="online-dot" />
               </div>
-              <span className="font-press-start text-white text-xs truncate text-left">{name}</span>
+              <span className="font-press-start text-white text-[0.65rem] sm:text-xs truncate text-left">{name}</span>
             </div>
           ))
         ) : (
           <div className="player-card player-card-placeholder">
-            <span className="font-press-start text-white text-xs">{emptyMessage}</span>
+            <span className="font-press-start text-white text-[0.65rem] sm:text-xs text-center">{emptyMessage}</span>
           </div>
         )}
       </div>

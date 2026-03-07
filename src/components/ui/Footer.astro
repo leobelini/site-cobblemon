@@ -2,20 +2,20 @@
 import { Icon } from 'astro-icon/components';
 ---
 
-<footer class="w-screen bg-[#0f0f0f] border-t-4 border-[#222] px-6 py-10 flex flex-col items-center gap-5">
+<footer class="w-full bg-[#0f0f0f] border-t-4 border-[#222] px-4 sm:px-6 py-8 sm:py-10 flex flex-col items-center gap-5">
 
 	<a
 		href="https://modrinth.com/modpack/cobblemon-fabric"
 		target="_blank"
 		rel="noopener noreferrer"
-		class="mc-link font-press-start text-xs flex items-center gap-2"
+		class="mc-link font-press-start text-[0.65rem] sm:text-xs flex items-center justify-center gap-2 text-center"
 	>
 		<Icon name="lucide:package" class="w-4 h-4" />
 		Cobblemon Official Modpack no Modrinth
 		<Icon name="lucide:arrow-right" class="w-4 h-4" />
 	</a>
 
-	<p class="font-body text-white/30 text-sm text-center">
+	<p class="font-body text-white/30 text-xs sm:text-sm text-center">
 		© 2026 Cobblemon Server — Não afiliado à Mojang ou The Pokémon Company.
 	</p>
 
@@ -25,13 +25,22 @@ import { Icon } from 'astro-icon/components';
 	.mc-link {
 		color: #FFD700;
 		text-decoration: none;
-		padding: 0.6rem 1.2rem;
+		padding: 0.6rem 0.9rem;
+		width: 100%;
+		max-width: 42rem;
+		line-height: 1.4;
 		background-color: #1e1e1e;
 		border-top: 3px solid #444;
 		border-left: 3px solid #444;
 		border-right: 3px solid #000;
 		border-bottom: 3px solid #000;
 		transition: filter 0.1s, transform 0.1s;
+	}
+
+	@media (min-width: 640px) {
+		.mc-link {
+			padding: 0.6rem 1.2rem;
+		}
 	}
 
 	.mc-link:hover {

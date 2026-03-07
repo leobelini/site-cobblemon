@@ -7,15 +7,15 @@ const serverIp = SERVER_ADDRESS;
 
 <section
   id="server"
-  class="w-screen h-screen py-24 bg-[#1a1a1a] flex flex-col items-center justify-center gap-6 px-4"
+  class="w-full min-h-[100svh] bg-[#1a1a1a] px-4 py-16 sm:py-24 flex flex-col items-center justify-center gap-5 sm:gap-6"
 >
   <div class="flex flex-col items-center gap-3 text-center">
     <h2
-      class="font-press-start text-2xl md:text-3xl text-[#FFD700] title-outline"
+      class="font-press-start text-xl sm:text-2xl md:text-3xl text-[#FFD700] title-outline"
     >
       ENTRE NO SERVIDOR
     </h2>
-    <p class="font-body text-white/80 text-lg max-w-xl">
+    <p class="font-body text-white/80 text-base sm:text-lg max-w-xl">
       Copie o IP abaixo e entre agora mesmo no servidor!
     </p>
   </div>
@@ -41,7 +41,13 @@ const serverIp = SERVER_ADDRESS;
     border-left: 4px solid #555;
     border-right: 4px solid #111;
     border-bottom: 4px solid #111;
-    padding: 1.5rem;
+    padding: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .mc-panel {
+      padding: 1.5rem;
+    }
   }
 
   :global(.ip-box) {
